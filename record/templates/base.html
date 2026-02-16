@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📚 Library Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; flex-direction: column; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-attachment: fixed; }
+        nav { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; flex-wrap: wrap; }
+        nav a:first-child { font-weight: bold; font-size: 1.5rem; color: white; text-decoration: none; transition: all 0.3s ease; letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.5rem; }
+        nav a:first-child:hover { transform: scale(1.05); text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+        nav > div { display: flex; gap: 0; flex-direction: row; }
+        nav a { color: white; text-decoration: none; margin: 0 1.5rem; font-weight: 500; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; }
+        nav a:hover { transform: translateY(-2px); text-shadow: 0 2px 8px rgba(255, 255, 255, 0.2); }
+        .container { flex: 1; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .alert { margin-bottom: 2rem; border-radius: 12px; animation: slideDown 0.4s ease; border: none; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; position: relative; }
+        .alert-success { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); color: #333; }
+        .alert-info { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .alert-danger { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .alert-close { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.5rem; cursor: pointer; opacity: 0.7; }
+        .alert-close:hover { opacity: 1; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        footer { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2.5rem 0; text-align: center; margin-top: auto; box-shadow: 0 -4px 20px rgba(102, 126, 234, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        footer p { margin: 0.5rem 0; font-weight: 500; letter-spacing: 0.3px; }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: linear-gradient(180deg, #f1f1f1 0%, #e8e8e8 100%); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 10px; box-shadow: 0 0 5px rgba(102, 126, 234, 0.3); }
+        ::selection { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        html { scroll-behavior: smooth; }
+        @media (max-width: 768px) { nav { padding: 0.8rem 1rem; } nav > div { flex-direction: column; gap: 1rem; } nav a { margin: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 0.5rem; } nav a:last-child { border-bottom: none; } .container { margin: 1rem auto; padding: 0 1rem; } footer { padding: 1.5rem 0; footer p { font-size: 0.9rem; } }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/"><i class="fas fa-book"></i> Library System</a>
+    <div>
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        {% if user.is_authenticated %}
+            <a href="/addbook/"><i class="fas fa-plus-circle"></i> Add Book</a>
+            <a href="/book_list/"><i class="fas fa-list"></i> Book List</a>
+            <a href="/logout/" style="color: #fbbf24;"><i class="fas fa-sign-out-alt"></i> Logout ({{ user.username }})</a>
+        {% else %}
+            <a href="/login/"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="/register/" style="color: #86efac;"><i class="fas fa-user-plus"></i> Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+{% if messages %}
+    <div class="container" style="margin-top: 2rem; margin-bottom: 0;">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}" role="alert">
+                <span style="font-size: 1.2rem;">
+                    {% if message.tags == 'success' %}<i class="fas fa-check-circle"></i>{% elif message.tags == 'error' %}<i class="fas fa-exclamation-circle"></i>{% else %}<i class="fas fa-info-circle"></i>{% endif %}
+                </span>
+                <div style="flex: 1;">
+                    <strong>{% if message.tags == 'success' %}Success!{% elif message.tags == 'error' %}Error!{% else %}Info{% endif %}</strong><br>
+                    <span>{{ message }}</span>
+                </div>
+                <button type="button" class="alert-close" onclick="this.parentElement.style.display='none';">×</button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <p><strong>&copy; 2026 Library Management System</strong></p>
+    <p>Manage your book collection with ease and efficiency</p>
+    <p><small>Built with <i class="fas fa-heart" style="color: #f093fb;"></i> for book lovers</small></p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                if(alert) alert.style.display = 'none';
+            }, 5000);
+        });
+    });
+</script>
+</body>
+</html>

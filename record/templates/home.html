@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Global Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        50% {
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+        }
+    }
+
+    /* Hero Section */
+    .hero-section {
+        animation: fadeInUp 0.8s ease-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-content h1 {
+        animation: slideInLeft 0.8s ease-out 0.1s both;
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+    }
+
+    .hero-content p {
+        animation: slideInLeft 0.8s ease-out 0.2s both;
+        font-size: 1.25rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 600px;
+        letter-spacing: 0.3px;
+    }
+
+    .cta-buttons {
+        animation: slideInLeft 0.8s ease-out 0.3s both;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 32px;
+    }
+
+    .btn-primary-modern {
+        background: white;
+        color: #1e3a8a;
+        padding: 16px 36px;
+        border-radius: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        border: 3px solid white;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        font-size: 1rem;
+    }
+
+    .btn-primary-modern:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(255, 255, 255, 0.3);
+        letter-spacing: 0.5px;
+    }
+
+    .btn-secondary-modern {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        padding: 16px 36px;
+        border-radius: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        backdrop-filter: blur(10px);
+        font-size: 1rem;
+    }
+
+    .btn-secondary-modern:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: white;
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(255, 255, 255, 0.2);
+        letter-spacing: 0.5px;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        animation: fadeInUp 0.8s ease-out both;
+        padding: 36px 28px;
+        border-radius: 16px;
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        height: 100%;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transition: left 0.5s ease;
+        z-index: 0;
+    }
+
+    .feature-card:hover::before {
+        left: 100%;
+    }
+
+    .feature-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+        animation-delay: 0.3s;
+    }
+
+    .feature-card:nth-child(3) .feature-icon {
+        animation-delay: 0.6s;
+    }
+
+    .feature-card h3 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .feature-card p {
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+        font-weight: 300;
+        line-height: 1.6;
+    }
+
+    .feature-card a {
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .feature-card a:hover {
+        transform: translateX(4px);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .feature-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .feature-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    /* Why Choose Us Section */
+    .section-header {
+        animation: fadeInUp 0.8s ease-out;
+        margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #0f172a;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+
+    .section-header p {
+        font-size: 1.15rem;
+        color: #64748b;
+        max-width: 500px;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+    }
+
+    .info-card {
+        display: flex;
+        gap: 20px;
+        padding: 28px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: fadeInUp 0.8s ease-out both;
+        border-left: 4px solid #3b82f6;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .info-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        z-index: 0;
+    }
+
+    .info-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .info-icon {
+        font-size: 2.5rem;
+        flex-shrink: 0;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .info-card:nth-child(2) .info-icon {
+        animation-delay: 0.3s;
+    }
+
+    .info-card:nth-child(3) .info-icon {
+        animation-delay: 0.6s;
+    }
+
+    .info-card:nth-child(4) .info-icon {
+        animation-delay: 0.9s;
+    }
+
+    .info-card h3 {
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: #0f172a;
+    }
+
+    .info-card p {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin: 0;
+        font-weight: 300;
+    }
+
+    .info-card:hover {
+        transform: translateY(-4px);
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border-left-color: #0ea5e9;
+        box-shadow: 0 12px 30px rgba(59, 130, 246, 0.12);
+    }
+
+    .info-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .info-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .info-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .info-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    /* Steps Section */
+    .step-card {
+        text-align: center;
+        animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .step-number {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 900;
+        margin-bottom: 24px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+    }
+
+    .step-number::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .step-card:hover .step-number {
+        transform: scale(1.15) rotateZ(5deg);
+        box-shadow: 0 20px 50px rgba(59, 130, 246, 0.4);
+    }
+
+    .step-card h3 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: #0f172a;
+    }
+
+    .step-card p {
+        color: #64748b;
+        font-size: 0.95rem;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+    }
+
+    .step-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .step-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .step-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        animation: fadeInUp 0.8s ease-out;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+        z-index: 0;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    .cta-section h2 {
+        font-size: 2.25rem;
+        font-weight: 900;
+        color: white;
+        margin-bottom: 16px;
+        animation: slideInLeft 0.8s ease-out 0.1s both;
+    }
+
+    .cta-section p {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 500px;
+        margin: 0 auto 32px;
+        animation: slideInLeft 0.8s ease-out 0.2s both;
+        font-weight: 300;
+        letter-spacing: 0.3px;
+    }
+
+    .cta-section .btn-primary-modern {
+        animation: slideInLeft 0.8s ease-out 0.3s both;
+        background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+        color: white;
+        box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3);
+    }
+
+    .cta-section .btn-primary-modern:hover {
+        box-shadow: 0 25px 60px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.25rem !important;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem !important;
+        }
+
+        .cta-section h2 {
+            font-size: 1.75rem !important;
+        }
+
+        .feature-icon {
+            font-size: 2.25rem !important;
+        }
+
+        .info-icon {
+            font-size: 2rem !important;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-primary-modern,
+        .btn-secondary-modern {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div style="margin-bottom: 80px;">
+    <div class="hero-section" style="padding: 80px 40px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #0ea5e9 100%); border-radius: 20px; color: white; text-align: center;">
+        <div class="hero-content">
+            <h1>Your Library, Perfectly Organized</h1>
+            <p>Effortlessly manage your book collection with our modern, intuitive platform. Add, organize, and discover your next great read.</p>
+            <div class="cta-buttons">
+                <a href="/addbook/" class="btn-primary-modern">
+                    <i class="fas fa-plus-circle"></i> Add Your First Book
+                </a>
+                <a href="/book_list/" class="btn-secondary-modern">
+                    <i class="fas fa-library"></i> Browse Collection
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feature Cards Section -->
+<div style="margin-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+    <div class="feature-card" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-left: 5px solid #0ea5e9;">
+        <div class="feature-icon">➕</div>
+        <h3 style="color: #1e3a8a;">Add Books</h3>
+        <p>Quickly add new books with comprehensive details - title, author, ISBN, genre, published date, and more.</p>
+        <a href="/addbook/" style="color: #0ea5e9;">Get Started <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="feature-card" style="background: linear-gradient(135deg, #f0fdf4 0%, #e8f5e9 100%); border-left: 5px solid #10b981;">
+        <div class="feature-icon">📖</div>
+        <h3 style="color: #065f46;">View & Search</h3>
+        <p>Browse your entire library, search by title, author, or genre, and manage your collection with ease.</p>
+        <a href="/book_list/" style="color: #10b981;">Browse Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="feature-card" style="background: linear-gradient(135deg, #fef3c7 0%, #fef9e7 100%); border-left: 5px solid #f59e0b;">
+        <div class="feature-icon">✏️</div>
+        <h3 style="color: #78350f;">Organize & Manage</h3>
+        <p>Edit book details, delete entries, organize by genre, and keep your library perfectly organized.</p>
+        <a href="/book_list/" style="color: #f59e0b;">Manage <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<!-- Why Choose Us Section -->
+<div style="margin-bottom: 80px;">
+    <div class="section-header">
+        <h2>Why Choose Our Library System</h2>
+        <p>Everything you need to manage your personal book collection efficiently and beautifully.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div class="info-card">
+            <div class="info-icon">🎯</div>
+            <div>
+                <h3>Intuitive Design</h3>
+                <p>Clean, minimalist interface that's easy to use. No complicated setup – start managing your library instantly.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon">🔍</div>
+            <div>
+                <h3>Smart Search</h3>
+                <p>Find books by title, author, or genre instantly. Advanced filtering helps you discover your books in seconds.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon">📱</div>
+            <div>
+                <h3>Fully Responsive</h3>
+                <p>Works perfectly on desktop, tablet, and mobile. Access your library anytime, anywhere, on any device.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon">🚀</div>
+            <div>
+                <h3>Lightning Fast</h3>
+                <p>Optimized performance for smooth, seamless interactions. Your library loads instantly, every time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div style="margin-bottom: 80px;">
+    <div class="section-header">
+        <h2>Get Started in 3 Simple Steps</h2>
+        <p>Start building your personal library in just a few minutes.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+        <div class="step-card">
+            <div class="step-number" style="position: relative;">1</div>
+            <h3>Add Books</h3>
+            <p>Click "Add Your First Book" and fill in the details. You can add as many books as you want.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number" style="position: relative;">2</div>
+            <h3>Organize</h3>
+            <p>Manage your collection by editing, deleting, or searching for books. Keep everything organized your way.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number" style="position: relative;">3</div>
+            <h3>Enjoy</h3>
+            <p>Access your library anytime. View book details, ratings, and discover your next favorite read.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Final CTA Section -->
+<div style="margin-bottom: 20px;">
+    <div class="cta-section" style="padding: 70px 40px; border-radius: 20px; text-align: center;">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Reading?</h2>
+            <p>Join thousands of readers who use our platform to organize and manage their libraries. It's free, simple, and takes just a few minutes to get started.</p>
+            <a href="/addbook/" class="btn-primary-modern">
+                <i class="fas fa-book-open"></i> Start Building Your Library
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

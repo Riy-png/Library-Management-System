@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div style="width: 100%; max-width: 420px;">
+        <!-- Login Card -->
+        <div style="background: white; border-radius: 16px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1); padding: 40px; border-top: 4px solid #3b82f6;">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 32px;">
+                <h1 style="font-size: 1.875rem; font-weight: 800; margin-bottom: 8px; color: #1e293b;">Welcome Back</h1>
+                <p style="color: #64748b; font-size: 0.95rem;">Sign in to your library account</p>
+            </div>
+
+            <!-- Login Form -->
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <!-- Username Field -->
+                <div style="margin-bottom: 20px;">
+                    <label for="username" style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e293b; font-size: 0.95rem;">Username</label>
+                    <input type="text" id="username" name="username" required style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem; transition: all 0.3s ease; box-sizing: border-box;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'" onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'" placeholder="Enter your username">
+                </div>
+
+                <!-- Password Field -->
+                <div style="margin-bottom: 24px;">
+                    <label for="password" style="display: block; font-weight: 600; margin-bottom: 8px; color: #1e293b; font-size: 0.95rem;">Password</label>
+                    <input type="password" id="password" name="password" required style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem; transition: all 0.3s ease; box-sizing: border-box;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59, 130, 246, 0.1)'" onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'" placeholder="Enter your password">
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" style="width: 100%; padding: 12px 16px; background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease; margin-bottom: 16px;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(59, 130, 246, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div style="display: flex; align-items: center; margin: 24px 0; gap: 12px;">
+                <div style="flex: 1; height: 1px; background: #e2e8f0;"></div>
+                <span style="color: #94a3b8; font-size: 0.85rem;">Don't have an account?</span>
+                <div style="flex: 1; height: 1px; background: #e2e8f0;"></div>
+            </div>
+
+            <!-- Register Link -->
+            <a href="{% url 'register' %}" style="display: block; width: 100%; padding: 12px 16px; text-align: center; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px; color: #3b82f6; font-weight: 600; text-decoration: none; transition: all 0.3s ease; font-size: 0.95rem;" onmouseover="this.style.background='#f1f5f9'; this.style.borderColor='#cbd5e1'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'">
+                Create New Account
+            </a>
+
+            <!-- Messages -->
+            {% if messages %}
+            <div style="margin-top: 20px;">
+                {% for message in messages %}
+                <div style="padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; {% if message.tags %}background: {% if 'error' in message.tags %}#fee2e2; border-left: 4px solid #ef4444; color: #991b1b{% elif 'success' in message.tags %}#dcfce7; border-left: 4px solid #22c55e; color: #15803d{% else %}#dbeafe; border-left: 4px solid #3b82f6; color: #1e40af{% endif %}{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer Info -->
+        <div style="text-align: center; margin-top: 24px; color: #64748b; font-size: 0.85rem;">
+            <p>This is a demo library management system.<br>Try with any credentials or create a new account.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+    
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+</style>
+{% endblock %}

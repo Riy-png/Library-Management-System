@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div style="width: 100%; max-width: 420px;">
+        <!-- Logout Card -->
+        <div style="background: white; border-radius: 16px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1); padding: 40px; text-align: center; border-top: 4px solid #f59e0b;">
+            <!-- Icon -->
+            <div style="font-size: 3.5rem; margin-bottom: 16px;">👋</div>
+
+            <!-- Message -->
+            <h1 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; color: #1e293b;">Confirm Logout</h1>
+            <p style="color: #64748b; margin-bottom: 32px; font-size: 0.95rem;">Are you sure you want to sign out of your account?</p>
+
+            <!-- Logout Form -->
+            <form method="post" action="{% url 'logout' %}" style="margin-bottom: 16px;">
+                {% csrf_token %}
+                <button type="submit" style="width: 100%; padding: 12px 16px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(245, 158, 11, 0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    Yes, Sign Out
+                </button>
+            </form>
+
+            <!-- Cancel Button -->
+            <a href="{% url 'home' %}" style="display: block; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px; color: #475569; font-weight: 600; text-decoration: none; transition: all 0.3s ease; font-size: 0.95rem;" onmouseover="this.style.background='#f1f5f9'; this.style.borderColor='#cbd5e1'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#e2e8f0'">
+                Cancel
+            </a>
+
+            <!-- Info -->
+            <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 24px;">You can log back in anytime to access your library.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+</style>
+{% endblock %}
